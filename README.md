@@ -1,85 +1,52 @@
-<h1 align="center">
-  <img width="200" height="200" alt="Lumia Logo" src="https://github.com/user-attachments/assets/cea168b5-247e-46c7-a645-c8a91cef2ef5" />
-  <br />
-  <b>Lumia</b>
-</h1>
+<p align="center">
+  <img src="frontend/public/Lumia-Logo.png" width="128" alt="Lumia logo">
+</p>
+
+<h1 align="center">Lumia</h1>
 
 <p align="center">
-  A full-stack Instagram-style photo sharing platform built with React, NestJS, and PostgreSQL.
+  A photo sharing app with an infinite gallery, likes, comments and profiles.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/NestJS-9-E0234E?logo=nestjs&logoColor=white&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Prisma-ORM-2D3748?logo=prisma&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/PostgreSQL-14-336791?logo=postgresql&logoColor=white&style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Material--UI-007FFF?logo=mui&logoColor=white&style=for-the-badge" />
-  <img src="https://img.shields.io/github/license/Hezi777/Lumia?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/NestJS_10-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS 10">
+  <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/github/license/Hezi777/Lumia?style=for-the-badge" alt="MIT license">
 </p>
 
 <p align="center">
-  <a href="#about">About</a> |
-  <a href="#features">Features</a> |
-  <a href="#screenshots">Screenshots</a> |
-  <a href="#tech-stack">Tech Stack</a> |
-  <a href="#getting-started">Getting Started</a> |
-  <a href="#contributing">Contributing</a>
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#tech-stack">Tech stack</a>
 </p>
 
----
+![Scrolling through the Lumia gallery](frontend/public/Screenshots/Gallery.gif)
 
-## About
-
-Lumia is a full-stack photo sharing app built with React and NestJS. Upload images with drag-and-drop, browse an infinite-scroll gallery, and interact through likes and comments. Built to demonstrate end-to-end integration between a React frontend, a NestJS REST API, Prisma ORM, and PostgreSQL.
-
----
+Lumia is a full-stack project: a React frontend, a NestJS REST API, and PostgreSQL through Prisma. Sign up, drop in a photo, and it shows up in the feed.
 
 ## Features
 
-| Area | Description |
-|------|-------------|
-| Image Upload | Drag-and-drop interface with live preview and file type/size validation |
-| Gallery | Responsive grid layout with infinite scroll and image metadata display |
-| Likes and Comments | Optimistic UI updates for likes and per-image comment threads |
-| User Profiles | Personal gallery grid with post stats and inline username editing |
-| Dark Mode | Toggleable dark theme with persistent user preference |
-| Mobile-First Design | Fully responsive across all screen sizes |
-| REST API | Structured backend endpoints for images, likes, and comments |
+- **Upload** by drag and drop, with a preview and file checks.
+- **Gallery** with infinite scroll.
+- **Likes and comments** that update instantly.
+- **Profiles** with a personal grid, post stats and an editable username.
+- **Accounts** with token-based sign-in.
+- **Dark mode**, and layouts for every screen size.
 
----
+| Upload | Profile |
+|---|---|
+| ![The upload page](frontend/public/Screenshots/UploadPage.png) | ![A user profile](frontend/public/Screenshots/ProfilePage.png) |
 
-## Screenshots
+| Sign in | Dark mode |
+|---|---|
+| ![The sign-in page](frontend/public/Screenshots/LoginPage.png) | ![Dark mode](frontend/public/Screenshots/DarkMode.png) |
 
-*(Demo content generated with sample travel and lifestyle images for presentation purposes.)*
+## Getting started
 
-| Home Gallery (Infinite Scroll) | Image Upload Interface |
-|--------------------------------|------------------------|
-| ![Home Gallery](frontend/public/Screenshots/Gallery.gif) | ![Upload Page](frontend/public/Screenshots/UploadPage.png) |
-
-| User Authentication | User Profile |
-|--------------------|--------------|
-| ![Login](frontend/public/Screenshots/LoginPage.png) | ![Profile](frontend/public/Screenshots/ProfilePage.png) |
-
-| Registration | Dark Mode Theme |
-|--------------|----------------|
-| ![Register](frontend/public/Screenshots/RegisterPage.png) | ![Dark Mode](frontend/public/Screenshots/DarkMode.png) |
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|-------|------------|
-| Frontend | React 19, TypeScript, Material-UI, React Router, Axios |
-| Backend | NestJS 9, TypeScript, Prisma ORM, Multer |
-| Database | PostgreSQL 14 |
-| Storage | Local filesystem (`uploads/`) |
-
----
-
-## Getting Started
-
-**Prerequisites:** Node.js 18+, PostgreSQL 14+
+You need Node.js 18 or later and PostgreSQL 14 or later.
 
 ```bash
 git clone https://github.com/Hezi777/Lumia.git
@@ -90,43 +57,44 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-Fill in `backend/.env`:
+In `backend/.env`, set `DATABASE_URL` to your database and `JWT_SECRET` to a random string.
 
-```env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
-PORT=3001
-UPLOAD_DIR="./uploads"
-CORS_ORIGIN="http://localhost:5173"
-```
+In `frontend/.env`, leave `REACT_APP_API_URL=` empty. Requests then go through the development proxy to the API on port 3000.
 
-Fill in `frontend/.env`:
-
-```env
-VITE_API_URL="http://localhost:3001"
-```
-
-Then start everything:
+Create the tables and start the API:
 
 ```bash
-npm run prisma:migrate:dev --prefix backend
-npm run start:dev --prefix backend
-npm start --prefix frontend
+cd backend
+npx prisma migrate dev
+npm run start:dev
 ```
 
-Frontend: http://localhost:5173 | API: http://localhost:3001
+In a second terminal, start the frontend:
 
----
+```bash
+cd frontend
+npm start
+```
 
-## Contributing
+Open <http://localhost:3001>.
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "Add your feature"`
-4. Push to the branch: `git push origin feature/your-feature`
-5. Open a Pull Request
+## Tech stack
 
----
+| Layer | Technology |
+|---|---|
+| Frontend | React 19, TypeScript, Material UI, React Router, Axios |
+| Backend | NestJS 10, TypeScript, Prisma, Multer |
+| Database | PostgreSQL |
+| Images | Local disk, in `backend/uploads/` |
+
+## Project structure
+
+```
+backend/src/      auth, images, database access
+backend/prisma/   schema and migrations
+frontend/src/     pages, components, API client
+```
 
 ## License
 
-MIT - see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
