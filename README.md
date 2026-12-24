@@ -1,11 +1,26 @@
 <p align="center">
-  <img src="frontend/public/Lumia-Logo.png" width="96" alt="Lumia logo">
+  <img src="frontend/public/Lumia-Logo.png" width="128" alt="Lumia logo">
 </p>
 
 <h1 align="center">Lumia</h1>
 
 <p align="center">
   A photo sharing app with an infinite gallery, likes, comments and profiles.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/NestJS_10-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" alt="NestJS 10">
+  <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/github/license/Hezi777/Lumia?style=for-the-badge" alt="MIT license">
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#tech-stack">Tech stack</a>
 </p>
 
 ![Scrolling through the Lumia gallery](frontend/public/Screenshots/Gallery.gif)
